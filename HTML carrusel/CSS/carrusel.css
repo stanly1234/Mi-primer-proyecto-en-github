@@ -1,0 +1,160 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Estilo general */
+body {
+    background-color: bisque;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    background: #2c3e50;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    font-size: 24px;
+}
+
+.logo {
+    font-size: 30px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: block;
+    transition: 0.3s;
+}
+
+.menu li a:hover {
+    background: #1abc9c;
+    border-radius: 5px;
+}
+
+/* SUBMENU */
+.submenu {
+    list-style: none;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: #34495e;
+    min-width: 150px;
+    border-radius: 5px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.4s ease;
+    z-index: 10;
+    /* Para que el submenú se muestre sobre el carrusel */
+}
+
+.submenu li a {
+    padding: 10px;
+}
+
+.submenu li a:hover {
+    background: #1abc9c;
+    padding-left: 20px;
+}
+
+.menu li:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* CARRUSEL */
+.carrusel {
+    /* Asegúrate que la clase en HTML sea 'carrusel' o 'carousel' */
+    background-color: beige;
+    width: 100%;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    width: max-content;
+    animation: scroll 16s linear infinite;
+    /* Ajusté la velocidad a 16s para que sea más lento */
+}
+
+.slides img {
+    width: 300px;
+    /* Ajusté el ancho para que se vean varias imágenes a la vez */
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Animación del carrusel */
+/* Ubica la imagen en la posicion 0 y luego se desplaza hacia atras hasta el centro de la pantalla por esos -50%
+Luego vuelve al valor de 0 eso hace que se vea un efecto infinito y no se vea un salto brusco */
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* CUERPO */
+main {
+    padding: 40px;
+    text-align: center;
+}
+
+.tabla-productos {
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+.tabla-productos td {
+    padding: 20px;
+    text-align: center;
+}
+
+.tabla-productos img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.redes img {
+    width: 30px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.redes img:hover {
+    transform: scale(1.2);
+}

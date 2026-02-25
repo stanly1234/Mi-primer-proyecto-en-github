@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda Moderna</title>
+    <link rel="stylesheet" href="CSS/Carrusel.css">
+    <style>
+        #musicaFondo {
+            display: none;
+            /* Audio invisible */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIO INVISIBLE -->
+    <audio id="musicaFondo" loop preload="auto">
+        <source src="IMG/sans.mp3" type="audio/mpeg">
+        <!-- Backup por si acaso -->
+        <source src="IMG/sans.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- HEADER -->
+    <header>
+        <h2 class="logo">Tienda Peluches ✨</h2>
+        <nav>
+            <ul class="menu">
+                <li>
+                    <a href="#">Productos</a>
+                    <ul class="submenu">
+                        <li><a href="#">Peluches</a></li>
+                        <li><a href="#">Funkos</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#">Servicios</a>
+                    <ul class="submenu">
+                        <li><a href="#">Envios</a></li>
+                        <li><a href="#">Atencion al cliente</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <br><br>
+
+    <!-- CARRUSEL -->
+    <section class="carrusel">
+        <div class="slides">
+            <img src="IMG/asta.jpg" alt="Asta Peluche">
+            <img src="IMG/azukapeluche.jpg" alt="Azuki Peluche">
+            <img src="IMG/brandonpeluche.jpg" alt="Brandon Peluche">
+            <img src="IMG/linkpeluche.webp" alt="Link Peluche">
+            <img src="IMG/neropeluche.jpg" alt="Nero Peluche">
+            <img src="IMG/pepinopeluche.jpg" alt="Pepino Peluche">
+            <img src="IMG/piccolo.jpg" alt="Piccolo Peluche">
+            <img src="IMG/quemalote.jpg" alt="Quemalote Peluche">
+            <img src="IMG/rei peluche.jpg" alt="Rei Peluche">
+        </div>
+    </section>
+
+    <!-- CUERPO -->
+    <main>
+        <h2>Productos Destacados</h2>
+        <table class="tabla-productos">
+            <tr>
+                <td>
+                    <img src="IMG/sanspeluchexd.jpg" alt="Sans Peluche">
+                    <h3>Sans Peluche</h3>
+                    <p>eeee ee eeeee</p>
+                    <p>$25.00</p>
+                </td>
+                <td>
+                    <img src="IMG/thenoisepeluchexd.jpg" alt="The Noise Peluche">
+                    <h3>The Noise Peluche</h3>
+                    <p>$30.00</p>
+                </td>
+                <td>
+                    <img src="IMG/yamisukehiro.jpg" alt="Yami Sukehiro Peluche">
+                    <h3>Yami Sukehiro Peluche</h3>
+                    <p>$200.00</p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="IMG/zorororonoa.jpg" alt="Zoro Roronoa Peluche">
+                    <h3>Zoro Roronoa Peluche</h3>
+                    <p>$150.00</p>
+                </td>
+                <td>
+                    <img src="IMG/tazascuphead.jpg" alt="Tazas Cuphead Peluche">
+                    <h3>Tazas Cuphead Peluche</h3>
+                    <p>$90.00</p>
+                </td>
+                <td>
+                    <img src="IMG/kirby.jpg" alt="Kirby Peluche">
+                    <h3>Kirby Peluche</h3>
+                    <p>$90.00</p>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Mi Tienda - Todos los derechos reservados</p>
+        <div class="redes">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT MEJORADO -->
+    <script>
+        // Esperar a que la página cargue
+        document.addEventListener('DOMContentLoaded', function () {
+            const audio = document.getElementById('musicaFondo');
+
+            // Configurar volumen (opcional)
+            audio.volume = 0.5; // 50% de volumen
+
+            // Variable para saber si ya se reprodujo
+            let reprodujo = false;
+
+            // Función para reproducir
+            function reproducirMusica() {
+                if (!reprodujo) {
+                    audio.play()
+                        .then(() => {
+                            console.log('🎵 Música reproduciéndose');
+                            reprodujo = true;
+                        })
+                        .catch(error => {
+                            console.log('Error al reproducir:', error);
+                        });
+                }
+            }
+
+            // Intentar reproducir inmediatamente (por si el navegador lo permite)
+            reproducirMusica();
+
+            // Si no se pudo reproducir automáticamente, esperar al PRIMER CLIC del usuario
+            document.body.addEventListener('click', function () {
+                reproducirMusica();
+            }, { once: true }); // { once: true } hace que solo se ejecute UNA vez
+
+            // También intentar con el primer movimiento del mouse
+            document.body.addEventListener('mouseover', function () {
+                reproducirMusica();
+            }, { once: true });
+
+            // También con teclado (por accesibilidad)
+            document.addEventListener('keydown', function () {
+                reproducirMusica();
+            }, { once: true });
+        });
+    </script>
+</body>
+
+</html>
